@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpamShield AI — Spam Email Detector</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2z" fill="#4fc3f7" opacity="0.9"/>
+        <path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <span class="header-title">SpamShield AI</span>
+    <span class="badge">AI-Powered</span>
+    <div class="header-right">BCA Final Year Project &nbsp;•&nbsp; Spam Email Detector</div>
+  </header>
+
+  <!-- API STATUS BAR -->
+  <div id="statusBar" class="status-bar status-checking">
+    <span id="statusText">Checking API connection...</span>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <div class="main">
+
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+      <div class="section-label">Analyze Email</div>
+
+      <div class="input-row">
+        <input type="text" id="senderInput" placeholder="Sender (e.g. noreply@bank.com)" />
+        <input type="text" id="subjectInput" placeholder="Subject line" />
+      </div>
+
+      <textarea id="bodyInput" placeholder="Paste the email body here...&#10;&#10;Tip: Press Ctrl+Enter to analyze quickly."></textarea>
+
+      <div class="sample-row">
+        <span class="sample-hint">Try samples:</span>
+        <button class="sample-btn" onclick="loadSample(0)">Prize scam</button>
+        <button class="sample-btn" onclick="loadSample(1)">Bank phishing</button>
+        <button class="sample-btn" onclick="loadSample(2)">Work email</button>
+        <button class="sample-btn" onclick="loadSample(3)">Newsletter</button>
+        <button class="sample-btn" onclick="clearForm()">Clear</button>
+      </div>
+
+      <button class="btn-analyze" id="analyzeBtn" onclick="analyzeEmail()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <circle cx="11" cy="11" r="8" stroke="white" stroke-width="1.5"/>
+          <path d="m21 21-4.35-4.35" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        Analyze Email
+      </button>
+
+      <div id="resultArea"></div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+
+      <div class="section-label">Session Statistics</div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num" id="sTot">0</div>
+          <div class="stat-label">Emails Analyzed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num red" id="sSpam">0</div>
+          <div class="stat-label">Spam Detected</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num green" id="sHam">0</div>
+          <div class="stat-label">Legitimate</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="sRate">0%</div>
+          <div class="stat-label">Spam Rate</div>
+        </div>
+      </div>
+
+      <!-- CHART -->
+      <div class="section-label">Spam vs Legitimate</div>
+      <div class="chart-wrap">
+        <canvas id="donutChart" width="200" height="200"></canvas>
+        <div class="chart-legend">
+          <div class="legend-item"><span class="dot red"></span> Spam</div>
+          <div class="legend-item"><span class="dot green"></span> Legitimate</div>
+        </div>
+      </div>
+
+      <div class="section-label" style="margin-top:20px;">Analysis History</div>
+      <div class="history-list" id="histList">
+        <div class="empty-state">📭<br>No emails analyzed yet.<br>Paste an email on the left to begin.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
